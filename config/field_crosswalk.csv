@@ -1,0 +1,42 @@
+﻿group,field,flat_column,origin,old_form,new_form,decision,rdf_scope,rdf_predicates,notes
+Record,record_id,data_record_record_id,generated,see legacy schema,no,GENERATE server-side,mapped,record_core: (node name) | record_core: hds:describesIncident | incident_core: (node name) | incident_core: hds:informationSource | incident_core: hds:incidentCharacteristic | incident_core: hds:victimDescriptor | incident_core: hds:reportedBy | incident_core: hds:hasInformationSource | incident_core: hds:hasWitness | incident_core: hds:hasLocation | incident_core: hds:hasJourney | incident_core: hds:involves | incident_reporter: (node name) | information_source_person: (node name) | incident_witness: (node name) | information_source: (node name) | incident_characteristic: (node name) | victim_descriptor: (node name) | location_assertion: (node name) | location_assertion: hds:associatedEventOrStage | journey_core: (node name) | victim_group: (node name) | perpetrator_group: (node name) | perpetrator: (node name) | perpetrator: dcterms:isPartOf | incident_trafficking: (node name) | incident_trafficking: prov:wasGeneratedBy | record_details: (node name) | record_details: dcterms:identifier | topic_details: cdm:hasRecord | location_details: (node name) | perpetrator_alias: (node name) | transformation_activity: (node name) | transformation_activity: prov:generated,
+Record,source_id,data_record_source_id,from login,see legacy schema,no,GENERATE: take from logged-in user,mapped,record_core: hds:enteredBy | entry_agent: (node name) | entry_agent_details: (node name) | entry_agent_details: dcterms:identifier | transformation_activity: prov:wasAssociatedWith,
+Record,author_id,data_record_author_id,generated,no,yes,"GENERATE: the logged-in user, or a separate author node when an alias is entered",mapped,record_core: hds:authoredBy | author_person: (node name),
+Record,author_alias,data_record_author_alias,user,no,yes,"optional: record author when it is not the logged-in user (alias or description, marked sensitive)",mapped,author_person: dcterms:description,
+Record,author_sensitivity,data_record_author_sensitivity,generated,no,yes,GENERATE: sensitivity marking of the author alias,mapped,author_person: hds:sensitivity,
+Record,topic_id,data_record_topic_id,from topic,see legacy schema,no,GENERATE from topic,mapped,topic_details: (node name) | topic_details: dcterms:identifier,
+Record,topic_title,data_record_topic_title,from topic,see legacy schema,no,GENERATE from topic (Topic name),mapped,topic_details: dcterms:title,
+Record,topic_description,data_record_topic_description,from topic,see legacy schema,no,"GENERATE from topic (Topic description, max 250 words)",mapped,topic_details: dcterms:description,
+Record,topic_number,data_record_topic_number,from topic,no,yes,GENERATE: next topic number (global succession),mapped,topic_details: cdm:topicNumber,
+Record,record_number,data_record_record_number,generated,see legacy schema,no,GENERATE: next succession number in the topic,mapped,record_core: hds:recordNumber,
+Record,record_version,data_record_record_version,generated,see legacy schema,no,"GENERATE: 1, or the corrected record's version + 1 (to confirm)",mapped,record_core: hds:recordVersion,
+Record,archive_string,data_record_archive_string,generated,no,yes,"GENERATE: TOPIC.RECORD.VERSION, three digits each",mapped,record_details: cdm:archiveString,
+Record,date_recorded,data_record_date_recorded,generated,see legacy schema,no,GENERATE: date and time of submission,mapped,record_core: dcterms:created,
+Record,corrects,data_record_corrects,generated,see legacy schema,no,correction link,mapped,incident_trafficking: prov:wasRevisionOf | record_details: prov:wasRevisionOf,
+Record,correction_reason,data_record_correction_reason,user,see legacy schema,yes,correction reason,mapped,incident_trafficking: cdm:correctionReason,
+Incident,incident_id,data_incident_incident_id,generated,see legacy schema,no,GENERATE,mapped,incident_trafficking: dcterms:identifier,
+Incident,reported_date,data_incident_reported_date,user,see legacy schema,yes,user input,mapped,incident_core: hds:reportedAt,"reported_date is set when no time was entered, reported_at when a time was entered"
+Incident,reported_at,data_incident_reported_at,user,see legacy schema,yes,user input,mapped,incident_core: hds:reportedAt,"reported_date is set when no time was entered, reported_at when a time was entered"
+Incident,sources,data_incident_sources,user,see legacy schema,yes,user input,mapped,incident_core: hds:informationSource | information_source: (node name),
+Incident,domains,data_incident_domains,user,see legacy schema,yes,user input,mapped,incident_core: hds:incidentDomain,
+Incident,types,data_incident_types,user,see legacy schema,yes,user input,mapped,incident_core: hds:incidentCharacteristic | incident_characteristic: (node name),
+Incident,description,data_incident_description,user,see legacy schema,yes,user input,mapped,incident_core: dcterms:description,
+Incident,victim_descriptions,data_incident_victim_descriptions,user,see legacy schema,yes,user input,mapped,incident_core: hds:victimDescriptor | victim_descriptor: (node name),
+Incident,reporters,data_incident_reporters,user,no,yes,"user input: incident reporters (alias or description, basis of knowledge)",mapped,incident_core: hds:reportedBy | incident_reporter: (node name),
+Incident,source_persons,data_incident_source_persons,user,no,yes,user input: persons the information originates from,mapped,incident_core: hds:hasInformationSource | information_source_person: (node name),
+Incident,witnesses,data_incident_witnesses,user,no,yes,user input: incident witnesses,mapped,incident_core: hds:hasWitness | incident_witness: (node name),
+Incident,locations,data_incident_locations,user,no,yes,"user input: location assertions (departure, incident, detention, reporting, report detention)",mapped,incident_core: hds:hasLocation | location_assertion: (node name) | location_details: (node name),
+Journey,description,data_journey_description,user,see legacy schema,yes,user input,mapped,journey_core: dcterms:description,
+Victims,group_size,data_victims_group_size,user,see legacy schema,yes,user input,mapped,incident_core: hds:victimCount | victim_group: hds:groupSize,
+Victims,male_count,data_victims_male_count,user,see legacy schema,yes,user input,mapped,victim_group: hds:maleCount,
+Victims,female_count,data_victims_female_count,user,see legacy schema,yes,user input,mapped,victim_group: hds:femaleCount,
+Victims,other_gender_count,data_victims_other_gender_count,user,see legacy schema,yes,user input,mapped,victim_group: hds:otherGenderCount,
+Victims,age_ranges,data_victims_age_ranges,user,see legacy schema,yes,user input,mapped,victim_group: hds:ageRange,
+Victims,nationalities,data_victims_nationalities,user,see legacy schema,yes,user input,mapped,victim_group: hds:nationality,
+Victims,description,data_victims_description,user,see legacy schema,yes,user input,mapped,victim_group: dcterms:description,
+Perpetrators,categories,data_perpetrators_categories,user,see legacy schema,yes,user input,mapped,perpetrator: (node name) | perpetrator_alias: (node name),
+Perpetrators,description,data_perpetrators_description,user,see legacy schema,yes,user input,mapped,perpetrator_group: dcterms:description,
+Updates,update_id,updates_update_id,n/a,see legacy schema,no,undecided,not mapped,,CDM 'Updates' block: undecided.
+Updates,update_type,updates_update_type,n/a,see legacy schema,no,undecided,not mapped,,CDM 'Updates' block: undecided.
+Updates,field_path,updates_field_path,n/a,see legacy schema,no,undecided,not mapped,,CDM 'Updates' block: undecided.
+Updates,is_critical,updates_is_critical,n/a,see legacy schema,no,undecided,not mapped,,CDM 'Updates' block: undecided.

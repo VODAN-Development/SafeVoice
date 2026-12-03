@@ -111,17 +111,13 @@ This guide provides instructions for end-users (sources) on how to submit a new 
 
 ### A. Submitting a New Report
 
-1. **Navigate:** Select **“Submit Report”** from the sidebar.
-2. **Enter Source ID:** In the sidebar, enter your unique **Source ID** (e.g., `#001`). This field is required to submit reports and ensures that you can only view your own submissions.
-3. **Complete the Form:** The form is divided into five logical sections:
-   - **Record Details:** Auto-generated Record ID (editable) and relevant dates.  
-      > **:exclamation:Tip:** The Record ID is required to submit the report.
-   - **Victim Demographics:** Enter details such as ID, age, gender, and nationality.  
-      > **:exclamation:Tip:** The Victim ID is required to submit the report.
-   - **Movement & Incident:** Describe the **departure** and **destination** locations.
-   - **Trafficker Information:** Enter available information about the trafficker.  
-      > **:exclamation:Tip:** The Trafficker ID is required to submit the report.
-   - **Publication:** Provide information related to the publication.
+1. **Log in and open a topic:** Create a topic (a name and a description of at most 250 words) or open an existing one, then choose **New record**.
+2. **Complete the form.** Only the incident description is required; leave anything you do not know empty. The record number, version, date and time, and author are added automatically.
+   - **Incident:** reported date and time, how the information was obtained, domain, what happened, who the victims are (each choice can have its own free text), where the victims are and the nature of the shelter.
+   - **Journey:** a description, where the last movement started and where it ended.
+   - **Victims:** number in the group, split by gender, age ranges, nationalities, description.
+   - **Perpetrators:** the categories involved (each with a nationality) and a description. No names are collected.
+   > **:exclamation:Tip:** No street address is collected, and coordinates are kept to three decimals. Write non-identifying details only.
 4. **Submit the Report:**
    - Click the **“Submit Report”** button at the bottom of the page.
      > **:exclamation:Tip:** Submitted records are **immutable** and cannot be edited. To correct an error, please submit a new report with the correct information.
