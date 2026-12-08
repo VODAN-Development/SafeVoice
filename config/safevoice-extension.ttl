@@ -1,0 +1,46 @@
+@prefix cdm: <https://w3id.org/dsip/cdm/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# SafeVoice extension of the HDS Common Data Model: terms that are specific to this application
+# (human-trafficking source reporting). Proposed to the HDS team through the FieldLab fork; none of
+# these terms may be moved into the core mapping. Every cdm: term used in config/mapping_*.yml must be
+# declared here (tests/test_hds_mapping.py checks this).
+
+<https://w3id.org/dsip/cdm/>
+    a owl:Ontology ;
+    rdfs:label "SafeVoice extension of the HDS CDM"@en ;
+    rdfs:comment "Application-specific terms of the SafeVoice field lab. Draft: to be reviewed by the HDS team."@en .
+
+# ---- Topics and the archive string ----
+# A topic is a collection of records. Kept in this extension (not in the central CDM): a topic is a
+# SafeVoice way of grouping records. The central CDM keeps the record, incident, journey and location terms.
+cdm:Topic a owl:Class ;
+    rdfs:label "Topic"@en ;
+    rdfs:comment "A named collection of records, with a description of at most 250 words."@en .
+cdm:hasRecord a owl:ObjectProperty ;
+    rdfs:label "has record"@en ;
+    rdfs:domain cdm:Topic ; rdfs:range hds:Record .
+cdm:topicNumber a owl:DatatypeProperty ;
+    rdfs:label "topic number"@en ;
+    rdfs:comment "Succession number of the topic: every new topic gets the next number."@en ;
+    rdfs:domain cdm:Topic ; rdfs:range xsd:integer .
+cdm:archiveString a owl:DatatypeProperty ;
+    rdfs:label "archive string"@en ;
+    rdfs:comment "TOPIC.RECORD.VERSION, three digits each, for example 001.002.001. A new topic is 002.001.001, a new record in topic 001 is 001.002.001 and a new version of that record is 001.002.002."@en ;
+    rdfs:domain hds:Record ; rdfs:range xsd:string .
+
+# ---- Record keeping ----
+cdm:correctionReason a owl:DatatypeProperty ;
+    rdfs:label "correction reason"@en ;
+    rdfs:comment "Why a record was corrected. Used together with prov:wasRevisionOf, which points to the incident it corrects."@en ;
+    rdfs:range xsd:string .
+cdm:mappingVersion a owl:DatatypeProperty ;
+    rdfs:label "mapping version"@en ;
+    rdfs:comment "Fingerprint of the mapping files that produced the data (see prov:Activity)."@en ;
+    rdfs:range xsd:string .

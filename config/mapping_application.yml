@@ -1,0 +1,74 @@
+# APPLICATION MAPPING: SafeVoice (human trafficking) specific terms.
+# Anything the shared HDS CDM has no term for lives here: terms of other vocabularies (schema.org,
+# PROV, DCMI) and our own extension terms (cdm:..., declared in config/safevoice-extension.ttl).
+# To reuse the pipeline for another application, replace this file; mapping_core.yml stays the same.
+
+mappings:
+
+  # 1. Incident: identifiers, provenance and corrections
+  incident_trafficking:
+    s: ex:incident_$(data_record_record_id)
+    po:
+      - [hds:incidentDomain, hds:humanTrafficking]
+      - [dcterms:identifier, $(data_incident_incident_id)]
+      - [prov:wasGeneratedBy, ex:transformation_$(data_record_record_id)]
+      # Corrections: the HDS CDM has no term for them (decision to confirm); prov:wasRevisionOf for now.
+      - [prov:wasRevisionOf, ex:incident_$(data_record_corrects)]
+      - [cdm:correctionReason, $(data_record_correction_reason)]
+
+  # 2. Record identifiers and the archive string (TOPIC.RECORD.VERSION)
+  record_details:
+    s: ex:record_$(data_record_record_id)
+    po:
+      - [dcterms:identifier, $(data_record_record_id)]
+      - [cdm:archiveString, $(data_record_archive_string)]
+      - [prov:wasRevisionOf, ex:record_$(data_record_corrects)]
+
+  # 3. Topic: a collection of records (SafeVoice extension; not part of the central CDM)
+  topic_details:
+    s: ex:topic_$(data_record_topic_id)
+    po:
+      - [a, cdm:Topic]
+      - [dcterms:identifier, $(data_record_topic_id)]
+      - [dcterms:title, $(data_record_topic_title)]
+      - [dcterms:description, $(data_record_topic_description)]
+      - [cdm:topicNumber, $(data_record_topic_number), xsd:integer]
+      - [cdm:hasRecord, ex:record_$(data_record_record_id)]
+
+  # 4. Address parts and coordinates of the locations (Schema.org). The street address is optional; a place that
+  # has one is marked as classified privacy sensitive (hds:sensitivity, in the core mapping).
+  location_details:
+    s: ex:loc_$(data_record_record_id)_$(n)
+    foreach: data_incident_locations
+    po:
+      - [schema:addressCountry, $(item.country)]
+      - [schema:addressRegion, $(item.region)]
+      - [schema:addressLocality, $(item.town)]
+      - [schema:streetAddress, $(item.address)]
+      - [schema:latitude, $(item.latitude), xsd:float]
+      - [schema:longitude, $(item.longitude), xsd:float]
+      - [dcterms:description, $(item.details)]
+
+  # 5. The logged-in user: a pseudonymous user name
+  entry_agent_details:
+    s: ex:agent_$(data_record_source_id)
+    po:
+      - [dcterms:identifier, $(data_record_source_id)]
+
+  # 6. Perpetrators: an optional name or alias, marked as classified privacy sensitive in the core mapping
+  perpetrator_alias:
+    s: ex:perpetrator_$(data_record_record_id)_$(n)
+    foreach: data_perpetrators_categories
+    po:
+      - [dcterms:description, $(item.alias)]
+
+  # 7. Provenance of the transformation (extension, to confirm): agent, time and mapping version.
+  # meta_generated_at and meta_mapping_version are added by the mapper, not read from the form.
+  transformation_activity:
+    s: ex:transformation_$(data_record_record_id)
+    po:
+      - [a, prov:Activity]
+      - [prov:generated, ex:incident_$(data_record_record_id)]
+      - [prov:wasAssociatedWith, ex:agent_$(data_record_source_id)]
+      - [prov:endedAtTime, $(meta_generated_at), xsd:dateTime]
+      - [cdm:mappingVersion, $(meta_mapping_version)]
