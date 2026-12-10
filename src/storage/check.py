@@ -46,8 +46,9 @@ def check_dry_run():
         from src.transform import mapper
         record = {"id": "R-CHECK00001", "topic_id": "T-CHECK", "owner": CHECK_SOURCE, "title": "Connection check",
                   "narrative": "Synthetic record made by src.storage.check", "submitted": datetime.now(),
-                  "corrects": None, "reason": "", "data": {}}
-        cleaned = run_clean_pipeline(payload_to_frame(build_payload(record)))
+                  "corrects": None, "reason": "", "data": {}, "record_number": 1, "record_version": 1}
+        topic = {"title": "Connection check", "description": "", "topic_number": 1}
+        cleaned = run_clean_pipeline(payload_to_frame(build_payload(record, topic)))
         if cleaned.empty:
             return _report(False, "2. pipeline dry run (clean + RDF, no upload)",
                            "the cleaner rejected the synthetic record; see the [CLEANER] lines above")
